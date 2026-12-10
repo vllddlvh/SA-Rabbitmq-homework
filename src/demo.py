@@ -19,7 +19,7 @@ from uuid import uuid4
 from rabbit import connection, exchange_name, queue_name
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CORE_WORKERS = ("email_worker.py", "tuition.py", "timetable.py")
 EVENT_ID = re.compile(r"\bid=([0-9a-f-]{36})\b")
 TIMEOUT = 12
@@ -38,7 +38,8 @@ class Demo:
         self.kinds = ["shared"] if shared else ["email", "tuition", "timetable"]
         self.mode = ("--shared",) if shared else ()
 
-    def run(self, *args, quiet=False, show_command=True):
+    def run(self, script, *options, quiet=False, show_command=True):
+        args = (f"src/{script}", *options)
         if show_command and not quiet:
             print("$ python " + shlex.join(args))
         result = subprocess.run(
@@ -52,7 +53,7 @@ class Demo:
         return result.stdout
 
     def start(self, script, *options):
-        args = (script, *self.mode, *options)
+        args = (f"src/{script}", *self.mode, *options)
         print("$ python " + shlex.join(args))
         worker = subprocess.Popen(
             [sys.executable, "-u", *args],

@@ -45,7 +45,7 @@ def main():
         shared_option = " --shared" if args.shared else ""
         print(
             f"[Đăng ký] Đã lưu id={event.event_id}. Gửi lại bằng "
-            f"`python register.py{shared_option} resend {event.event_id}`.",
+            f"`python src/register.py{shared_option} resend {event.event_id}`.",
             file=sys.stderr,
             flush=True,
         )
